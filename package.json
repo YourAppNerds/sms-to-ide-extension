@@ -1,0 +1,99 @@
+{
+  "name": "sms-to-ide",
+  "displayName": "sms-to-ide-extension",
+  "description": "The VS Code interface for SMS-to-IDE. Browse captured project thoughts in a tree view, organize via drag-and-drop, and instantly pump prioritized ideas into your AI chat (Copilot/Google Antigravity) using the VS Code Language Model API.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "SMS-to-IDE",
+      "properties": {
+        "smsToIde.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:5000/messages",
+          "description": "The URL of the SMS-to-IDE server GET /messages endpoint."
+        },
+        "smsToIde.apiKey": {
+          "type": "string",
+          "default": "test-key-123",
+          "description": "The X-API-KEY required to access the messages."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "smsToIdeContainer",
+          "title": "SMS-to-IDE",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "smsToIdeContainer": [
+        {
+          "id": "smsToIdeView",
+          "name": "Messages"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "smsToIde.refreshEntry",
+        "title": "Refresh Messages",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "smsToIde.copyToChat",
+        "title": "Copy to Chat"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "smsToIde.refreshEntry",
+          "when": "view == smsToIdeView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "smsToIde.copyToChat",
+          "when": "view == smsToIdeView",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.118.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
